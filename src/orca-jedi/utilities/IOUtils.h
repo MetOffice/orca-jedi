@@ -7,6 +7,7 @@
 #include <string>
 
 #include "eckit/config/Configuration.h"
+#include "oops/util/DateTime.h"
 #include "atlas/field.h"
 
 #include "orca-jedi/geometry/Geometry.h"
