@@ -31,14 +31,13 @@ int pool_index(size_t rank, size_t size, size_t n_io) {
 }  // namespace
 
 IoPool::IoPool(const eckit::mpi::Comm& parent, size_t n_io_ranks,
-               size_t nx, size_t ny, const std::string& name) {
-  const size_t size = parent.size();
-  const size_t rank = parent.rank();
-  parent_size_ = size;
-
-  n_io_ranks_ = std::max<size_t>(1, std::min({n_io_ranks, size, ny == 0 ? size : ny}));
-
-  const int idx = pool_index(rank, size, n_io_ranks_);
+               size_t nx, size_t ny, const std::string& name)
+    : n_io_ranks_(std::max<size_t>(1, std::min({n_io_ranks, parent.size(),
+                                               ny == 0 ? parent.size() : ny}))),
+      parent_size_(parent.size()),
+      comm_name_(name),
+      decomposition_(std::make_unique<YBandDecomposition>(nx, ny, n_io_ranks_)) {
+  const int idx = pool_index(parent.rank(), parent_size_, n_io_ranks_);
   const int colour = (idx >= 0) ? 0 : 1;
 
   // split() is collective over the parent communicator; every rank must call it.
@@ -46,7 +45,6 @@ IoPool::IoPool(const eckit::mpi::Comm& parent, size_t n_io_ranks,
   // \p name in eckit's global registry, so both the I/O group and the non-I/O
   // group hold a communicator under this name and both must free it later.
   eckit::mpi::Comm& split_comm = parent.split(colour, name);
-  comm_name_ = name;
 
   if (idx >= 0) {
     io_rank_ = idx;
@@ -57,10 +55,8 @@ IoPool::IoPool(const eckit::mpi::Comm& parent, size_t n_io_ranks,
         "IoPool: unexpected I/O sub-communicator rank ordering");
   }
 
-  decomposition_ = std::make_unique<YBandDecomposition>(nx, ny, n_io_ranks_);
-
   oops::Log::trace() << "orcamodel::IoPool::IoPool selected " << n_io_ranks_
-                     << " I/O ranks from " << size << " (this rank io_rank="
+                     << " I/O ranks from " << parent_size_ << " (this rank io_rank="
                      << io_rank_ << ")" << std::endl;
 }
 

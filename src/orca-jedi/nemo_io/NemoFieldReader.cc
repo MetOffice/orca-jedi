@@ -7,6 +7,7 @@
 #include <netcdf.h>
 
 #include <algorithm>
+#include <cstdlib>
 #include <sstream>
 #include <limits>
 #include <utility>

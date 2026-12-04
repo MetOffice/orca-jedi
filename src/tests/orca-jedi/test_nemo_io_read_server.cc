@@ -2,7 +2,9 @@
  * (C) British Crown Copyright 2026 Met Office
  */
 
+#include <cmath>
 #include <fstream>
+#include <limits>
 
 #include "eckit/log/Bytes.h"
 #include "eckit/testing/Test.h"
