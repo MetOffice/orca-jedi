@@ -10,7 +10,6 @@
 
 #include "eckit/config/Configuration.h"
 #include "oops/util/Logger.h"
-#include "oops/util/DateTime.h"
 #include "atlas/field.h"
 #include "atlas/field/MissingValue.h"
 

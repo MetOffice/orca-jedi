@@ -7,7 +7,6 @@
 #include <algorithm>
 
 #include "eckit/exception/Exceptions.h"
-#include "oops/util/Logger.h"
 #include "atlas-orca/grid/OrcaGrid.h"
 
 #include "orca-jedi/nemo_io/ParallelNetCDFBackend.h"

@@ -5,7 +5,6 @@
 #include "orca-jedi/nemo_io/IoPool.h"
 
 #include <algorithm>
-#include <string>
 #include <utility>
 
 #include "atlas/runtime/Exception.h"  // IWYU pragma: keep

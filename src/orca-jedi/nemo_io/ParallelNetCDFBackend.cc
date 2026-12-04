@@ -11,8 +11,6 @@
 #include <algorithm>
 #include <cstdlib>
 #include <sstream>
-#include <string>
-#include <vector>
 
 #include "eckit/exception/Exceptions.h"
 

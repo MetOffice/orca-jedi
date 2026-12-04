@@ -5,8 +5,6 @@
 
 #pragma once
 
-#include <netcdf.h>
-
 #include <string>
 #include <vector>
 

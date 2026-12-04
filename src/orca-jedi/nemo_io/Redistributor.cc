@@ -5,7 +5,6 @@
 #include "orca-jedi/nemo_io/Redistributor.h"
 
 #include <numeric>
-#include <vector>
 
 #include "atlas/runtime/Exception.h"  // IWYU pragma: keep
 #include "oops/util/Logger.h"

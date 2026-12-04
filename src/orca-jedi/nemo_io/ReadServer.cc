@@ -6,8 +6,6 @@
 
 #include "orca-jedi/nemo_io/ReadServer.h"
 
-#include <string>
-#include <vector>
 #include <memory>
 
 #include "oops/util/Logger.h"

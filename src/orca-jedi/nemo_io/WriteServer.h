@@ -22,6 +22,7 @@
 #include "orca-jedi/nemo_io/Redistributor.h"
 #include "orca-jedi/nemo_io/IoBackend.h"
 
+#include "eckit/filesystem/PathName.h"
 #include "eckit/log/Timer.h"
 #include "eckit/system/ResourceUsage.h"  // IWYU pragma: keep
 

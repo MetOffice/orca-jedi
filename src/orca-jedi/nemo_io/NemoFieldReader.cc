@@ -10,8 +10,6 @@
 #include <sstream>
 #include <limits>
 #include <utility>
-#include <vector>
-#include <string>
 
 #include "eckit/exception/Exceptions.h"
 
