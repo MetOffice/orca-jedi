@@ -10,7 +10,6 @@
 #include "orca-jedi/geometry/Geometry.h"
 #include "orca-jedi/interpolator/Interpolator.h"
 #include "orca-jedi/increment/Increment.h"
-#include "orca-jedi/linearmodel/LinearModel.h"
 #include "orca-jedi/model/ModelBias.h"
 #include "orca-jedi/model/ModelBiasIncrement.h"
 #include "orca-jedi/model/ModelBiasCovariance.h"
@@ -34,11 +33,11 @@ struct OrcaModelTraits {
   typedef orcamodel::ModelBiasIncrement        ModelAuxIncrement;
   typedef orcamodel::ModelBiasCovariance       ModelAuxCovariance;
   typedef orcamodel::State                     State;
-  typedef orcamodel::LinearModel               LinearModel;
   typedef orcamodel::VariableChange            VariableChange;
   typedef orcamodel::LinearVariableChange      LinearVariableChange;
   typedef orcamodel::ModelData                 ModelData;
 
+  static void registerLinearModels() {}
   static void registerModels();
   static void registerNorms() {}
 };
