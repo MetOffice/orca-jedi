@@ -6,12 +6,21 @@
  */
 
 #include "oops/base/ModelBase.h"
+#include "oops/base/ModelSpaceCovarianceBase.h"
+#include "oops/interface/ErrorCovariance.h"
 #include "oops/interface/Model.h"
 
+#include "orca-jedi/errorcovariance/ErrorCovariance.h"
 #include "orca-jedi/utilities/OrcaModelTraits.h"
 #include "orca-jedi/model/Model.h"
 
 namespace orcamodel {
+
+void OrcaModelTraits::registerCovariances() {
+  static oops::CovarMaker<OrcaModelTraits,
+                          oops::ErrorCovariance<OrcaModelTraits, ErrorCovariance> >
+    makerCovar_("ORCAstatic");
+}
 
 void OrcaModelTraits::registerModels() {
   static oops::ModelMaker<OrcaModelTraits,

@@ -6,7 +6,6 @@
 
 #include <string>
 
-#include "orca-jedi/errorcovariance/ErrorCovariance.h"
 #include "orca-jedi/geometry/Geometry.h"
 #include "orca-jedi/interpolator/Interpolator.h"
 #include "orca-jedi/increment/Increment.h"
@@ -25,7 +24,6 @@ struct OrcaModelTraits {
   static std::string nameCovar() {return "ORCAstatic";}
   static std::string nameCovar4D() {return "ORCAstatic";}
 
-  typedef orcamodel::ErrorCovariance           Covariance;
   typedef orcamodel::Geometry                  Geometry;
   typedef orcamodel::Interpolator              LocalInterpolator;
   typedef orcamodel::Increment                 Increment;
@@ -37,6 +35,7 @@ struct OrcaModelTraits {
   typedef orcamodel::LinearVariableChange      LinearVariableChange;
   typedef orcamodel::ModelData                 ModelData;
 
+  static void registerCovariances();
   static void registerLinearModels() {}
   static void registerModels();
   static void registerNorms() {}
